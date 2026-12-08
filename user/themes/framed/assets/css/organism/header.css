@@ -1,0 +1,14 @@
+.header {
+    .wrapped {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var( --gap-s ) var( --gap );
+        padding: var( --gap-s ) 0;
+        height: 100%;
+    }
+
+    .logo {
+        margin-right: auto;
+    }
+}

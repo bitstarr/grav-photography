@@ -1,0 +1,55 @@
+:root {
+    color-scheme: light dark;
+}
+
+html {
+    --orange: #d40;
+    --blue: #00749d;
+    --yellow: #eccb60;
+
+    /*
+        Functional Colors
+    */
+    --global-text: #333;
+    --global-fill: #fff;
+    --global-muted: #707070;
+    --global-borderColor: #ccc;
+    --global-link: var( --blue );
+    --global-hover: var( --orange );
+
+    /*
+        Brand Colors
+    */
+    --global-primary: var( --orange );
+    --global-onPrimary: #fff;
+
+    --global-radius: .2em;
+
+
+    --selection-text: #111;
+    --selection-fill: var( --yellow );
+
+    --scrollbar-track: hsl( 0 0% 100% / .2 );
+    --scrollbar-thumb: var( --global-primary );
+
+    --outline-size: max( 2px, .08em );
+    --outline-style: solid;
+    --outline-color: var( --orange );
+    /* --outline-offset: .2em; */
+
+
+    @media (prefers-color-scheme: dark) {
+        --blue: #0089fc;
+
+        --global-text: #eee;
+        --global-fill: #111;
+        --global-muted: #707070;
+
+        --global-borderColor: #444;
+        --global-link: var( --blue );
+        --global-hover: var( --orange );
+
+        --o-tag-textColor: #000;
+        --o-tag-backgroundColor: #888;
+    }
+}

@@ -1,0 +1,4 @@
+notifications:
+  dashboard_banner: false
+  dashboard: true
+  feed: false

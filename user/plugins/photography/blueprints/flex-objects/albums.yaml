@@ -1,0 +1,186 @@
+title: 'Albums'
+description: 'Albums – curated, ordered selections from the photos collection'
+type: flex-objects
+
+# Flex Configuration
+config:
+  # Administration Configuration
+  admin:
+    router:
+      path: '/albums'
+
+    menu:
+      list:
+        route: '/albums'
+        title: 'Albums'
+        icon: fa-images
+        authorize: ['admin.albums.list', 'admin.super']
+        priority: 1
+
+    template: default
+
+    permissions:
+      admin.albums:
+        type: crudpl
+        label: 'Albums'
+
+    list:
+      title: title
+      fields:
+        published:
+          field:
+            type: toggle
+            label: PLUGIN_PHOTOGRAPHY.PUBLISHED
+          width: 8
+        title:
+          link: edit
+        slug:
+          width: 20
+        date:
+          width: 15
+          link: edit
+      options:
+        per_page: 50
+        order:
+          by: date
+          dir: desc
+
+    edit:
+      title:
+        template: '{{ object.title ?? ''PLUGIN_PHOTOGRAPHY.ALBUMS.NEW''|tu }}'
+
+    preview:
+      enabled: false
+      route:
+
+    export:
+      enabled: true
+      method: 'jsonSerialize'
+      formatter:
+        class: 'Grav\Framework\File\Formatter\YamlFormatter'
+      filename: 'albums'
+
+  # Site Configuration
+  site:
+    templates:
+      collection:
+        paths:
+          - 'flex/{TYPE}/collection/{LAYOUT}{EXT}'
+      object:
+        paths:
+          - 'flex/{TYPE}/object/{LAYOUT}{EXT}'
+      defaults:
+        type: 'albums'
+        layout: default
+
+  # Data Configuration
+  data:
+    object: 'Grav\Plugin\Photography\Flex\Types\Albums\AlbumsObject'
+    collection: 'Grav\Plugin\Photography\Flex\Types\Albums\AlbumsCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    ordering:
+      date: DESC
+    storage:
+      # No uploads: albums only reference photo keys -> one file per album, user/data/albums/{KEY}.yaml
+      class: 'Grav\Framework\Flex\Storage\FileStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: user-data://albums
+    search:
+      options:
+        contains: 1
+      fields:
+        - title
+        - slug
+        - intro
+
+form:
+  validation: loose
+  fields:
+
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        _content:
+          type: tab
+          title: PLUGIN_PHOTOGRAPHY.TAB_CONTENT
+          fields:
+            published:
+              type: toggle
+              label: PLUGIN_PHOTOGRAPHY.PUBLISHED
+              highlight: 1
+              default: 0
+              options:
+                1: PLUGIN_ADMIN.YES
+                0: PLUGIN_ADMIN.NO
+              validate:
+                type: bool
+                required: true
+
+            title:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.TITLE
+              validate:
+                required: true
+
+            slug:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.ALBUMS.SLUG
+              help: PLUGIN_PHOTOGRAPHY.ALBUMS.SLUG_HELP
+              validate:
+                pattern: '[a-z0-9]+(-[a-z0-9]+)*'
+
+            intro:
+              type: markdown
+              label: PLUGIN_PHOTOGRAPHY.ALBUMS.INTRO
+              rows: 5
+
+            date:
+              type: datetime
+              label: PLUGIN_PHOTOGRAPHY.ALBUMS.DATE
+              help: PLUGIN_PHOTOGRAPHY.ALBUMS.DATE_HELP
+              validate:
+                type: datetime
+
+            # Translations keyed by language code: translations.<lang>.<field>.
+            # Empty fields fall back to the default (English) values above, see TranslatableTrait::getTranslated().
+            _translation_de:
+              type: section
+              title: PLUGIN_PHOTOGRAPHY.TRANSLATION_DE
+              underline: true
+              fields:
+
+                translations.de.title:
+                  type: text
+                  label: PLUGIN_PHOTOGRAPHY.ALBUMS.TITLE_DE
+                  help: PLUGIN_PHOTOGRAPHY.ALBUMS.TITLE_DE_HELP
+
+                translations.de.intro:
+                  type: markdown
+                  label: PLUGIN_PHOTOGRAPHY.ALBUMS.INTRO_DE
+                  rows: 5
+        _photo:
+          type: tab
+          title: PLUGIN_PHOTOGRAPHY.ALBUMS.TAB_PHOTOS
+          fields:
+            # Ordered list of photo keys; admin2 field: admin-next/fields/photo-picker.js
+            photos:
+              type: photo-picker
+              label: PLUGIN_PHOTOGRAPHY.ALBUMS.PHOTOS
+              help: PLUGIN_PHOTOGRAPHY.ALBUMS.PHOTOS_HELP
+              multiple: true
+              validate:
+                type: array
+
+        # Single photo key; empty = first photo of the album
+        _cover:
+          type: tab
+          title: PLUGIN_PHOTOGRAPHY.ALBUMS.TAB_COVER
+          fields:
+            cover:
+              type: photo-picker
+              label: PLUGIN_PHOTOGRAPHY.ALBUMS.COVER
+              help: PLUGIN_PHOTOGRAPHY.ALBUMS.COVER_HELP
+

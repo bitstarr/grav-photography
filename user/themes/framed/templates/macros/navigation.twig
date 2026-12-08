@@ -1,0 +1,20 @@
+{% macro loop(page) %}
+    {% import _self as nav %}
+    {% for p in page.children.visible %}
+        {% set classes = [] %}
+        {#
+            Flex-routed detail pages (/photos/<key>, /collections/<slug>) are clones of a hidden
+            child page, so Grav's active trail misses them; match the current page's path instead.
+        #}
+        {% set current_path = grav.page.path %}
+        {% set p_path = p.path %}
+        {% if p.active or ( current_path and p_path and current_path starts with p_path ~ '/' ) %}
+            {% set classes = classes|merge([ 'active' ]) %}
+        {% endif %}
+        <li class="item {{ classes|join( ' ' ) }}">
+            <a class="link" href="{{ p.url }}"{% if p.active %} aria-current="page"{% endif %}>
+                {{ p.menu }}
+            </a>
+        </li>
+    {% endfor %}
+{% endmacro %}

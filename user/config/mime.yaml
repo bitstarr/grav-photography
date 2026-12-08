@@ -1,0 +1,30 @@
+# Additional MIME types (merged with system/config/mime.yaml)
+# Grav rejects uploads whose browser-reported MIME type does not map to the file extension.
+# Browsers report RAW files inconsistently (vendor type or application/octet-stream),
+# so every RAW extension accepts both.
+types:
+  dng:
+    - image/x-adobe-dng
+    - image/dng
+    - application/octet-stream
+  cr2:
+    - image/x-canon-cr2
+    - application/octet-stream
+  cr3:
+    - image/x-canon-cr3
+    - application/octet-stream
+  nef:
+    - image/x-nikon-nef
+    - application/octet-stream
+  arw:
+    - image/x-sony-arw
+    - application/octet-stream
+  raf:
+    - image/x-fuji-raf
+    - application/octet-stream
+  orf:
+    - image/x-olympus-orf
+    - application/octet-stream
+  rw2:
+    - image/x-panasonic-rw2
+    - application/octet-stream

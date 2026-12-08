@@ -1,0 +1,5 @@
+.t-page {
+    .main {
+        padding: var( --gap-m ) 0 var( --gap-l );
+    }
+}

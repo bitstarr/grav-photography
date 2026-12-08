@@ -1,0 +1,41 @@
+default_locale: 'en'
+
+home:
+  alias: '/home'
+
+pages:
+  theme: framed
+  markdown:
+    extra: true
+  process:
+    markdown: true
+    twig: true
+  frontmatter:
+    process_twig: true
+
+session:
+  initialize: false
+  name: grav-site
+
+languages:
+  supported: [ de, en ]
+  default_lang: en
+  include_default_lang: false
+  include_default_lang_file_extension: false
+
+cache:
+  gzip: true
+
+images:
+  default_image_quality: 70
+  defaults:
+    loading: lazy
+
+accounts:
+  avatar: multiavatar
+
+strict_mode:
+  twig2_compat: false
+  twig3_compat: true
+
+pwd_regex: '^[ -~]{8,}$'

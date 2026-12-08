@@ -1,0 +1,53 @@
+{% set tpl_body_classes = 't-page' %}
+{% set page_title = page.header.headline|default( page.title ) %}
+{% extends 'partials/base.html.twig' %}
+
+{#
+    Listing of all published albums.
+    Album detail pages /collections/<slug> are routed by the photography plugin.
+#}
+
+{% set albums = grav.get('flex')
+    .collection( 'albums' )
+    .filterBy( { 'published': true } )
+    .sort( { title: 'ASC' } )
+%}
+
+{% block content %}
+    <div class="modular wrapping">
+        <h1 class="headline">
+            {{ page_title }}
+        </h1>
+    </div>
+
+    {% if albums|length %}
+        <ul class="index" data-names="true">
+            {% for album in albums %}
+                {% set cover = album.getCover() %}
+                {% set album_title = album.getTranslated( 'title' ) %}
+                {% set filename = cover ? cover.image|default( {} )|keys|first : null %}
+                {% set image = filename ? cover.media[filename] : null %}
+                <li class="item">
+                    <figure class="polaroid">
+                        {% if image %}
+                            <img class="image"
+                                src="{{ image.cropZoom( 400, 600 ).quality( 85 ).url }}"
+                                width="400"
+                                height="600"
+                                alt="{{ album_title|e }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        {% endif %}
+                        <figcaption class="caption">
+                            <a class="link" href="{{ page.url|trim( '/', 'right' ) ~ '/' ~ album.slug }}">
+                                <span class="title">{{ album_title|e }}</span>
+                                (<span class="count">{{ album.getPhotos().count }}</span>)
+                            </a>
+                        </figcaption>
+                    </figure>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+name: Photography
+slug: photography
+type: plugin
+version: 1.0.0
+description: Photo portfolio infrastructure
+icon: plug
+author:
+  name: Sebastian Laube
+  email: hello@sebastianlaube.de
+homepage: https://github.com/bitstarr/grav-plugin-photography
+# demo: https://demo.example.com
+keywords: grav, plugin, etc
+bugs: https://github.com/bitstarr/grav-plugin-photography/issues
+docs: https://github.com/bitstarr/grav-plugin-photography/blob/develop/README.md
+license: MIT
+
+compatibility:
+  grav: ['2.0']
+
+dependencies:
+  - { name: grav, version: '>=2.0.0' }
+  - { name: flex-objects, version: '>=1.0.0' }
+
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: PLUGIN_ADMIN.PLUGIN_STATUS
+      highlight: 1
+      default: 0
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+    auto_title_date_format:
+      type: text
+      label: PLUGIN_PHOTOGRAPHY.AUTO_TITLE_DATE_FORMAT
+      help: PLUGIN_PHOTOGRAPHY.AUTO_TITLE_DATE_FORMAT_HELP
+      default: 'Y-m-d H:i'
+      size: small

@@ -1,0 +1,96 @@
+{% set tpl_body_classes = 't-page' %}
+{% set page_title = page.header.headline|default( page.title ) %}
+{% extends 'partials/base.html.twig' %}
+
+{% set per_page = 50 %}
+
+{% set portfolio = grav.get('flex')
+    .collection( 'photos' )
+    .filterBy( { 'published': true } )
+    .sort( { capture_date: 'DESC' } )
+%}
+
+{% set page_count = max( 1, ( portfolio.count / per_page )|round( 0, 'ceil' ) ) %}
+{% set current = min( max( 1, uri.currentPage ), page_count ) %}
+{% set photos = portfolio.limit( ( current - 1 ) * per_page, per_page ) %}
+
+{% block content %}
+    <div class="modular wrapping">
+        {% if header.hero.headline is not defined %}
+            <h1 class="headline">
+                {{ page_title }}
+            </h1>
+        {% endif %}
+    </div>
+
+        {% if photos|length %}
+            <ul class="index">
+                {% for photo in photos %}
+                    {% set filename = photo.image|default( {} )|keys|first %}
+                    {% set image = filename ? photo.media[filename] : null %}
+                    {% if image %}
+                        {% set is_landscape = image.width >= image.height %}
+                        {#
+                        {% set thumb_w = is_landscape ? 600 : 400 %}
+                        {% set thumb_h = is_landscape ? 400 : 600 %}
+                        {#  #}
+                        {% set thumb_w = is_landscape ? 800 : 400 %}
+                        {% set thumb_h = 600 %}
+                        <li class="item" data-orientation="{{ is_landscape ? 'landscape' : 'portrait' }}">
+                            <figure class="polaroid">
+                                <img class="image"
+                                    src="{{ image.cropZoom( thumb_w, thumb_h ).url }}"
+                                    width="{{ thumb_w }}"
+                                    height="{{ thumb_h }}"
+                                    alt="{{ photo.title|e }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                                <figcaption class="caption">
+                                    <a class="link" href="{{ page.url|trim( '/', 'right' ) ~ '/' ~ photo.key }}">
+                                        <span class="title">{{ photo.title|e }}</span>
+                                        {% if photo.place or photo.country %}
+                                            / <span class="location">{{ [ photo.place, photo.country ]|filter( v => v )|join( ', ' )|e }}</span>
+                                        {% endif %}
+                                    </a>
+                                </figcaption>
+                            </figure>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if page_count > 1 %}
+            <div class="wrapping">
+            {% set base_url = page.url|trim( '/', 'right' ) %}
+            <ul class="pager {{ current == 1 ? 'is-first' }} {{ current == page_count ? 'is-last' }}">
+                {% if current > 1 %}
+                    <li class="pager__item pager__item--prev">
+                        <a class="pager__link" rel="prev" href="{{ current == 2 ? page.url : base_url ~ '/page' ~ config.system.param_sep ~ ( current - 1 ) }}">{{ 'THEME_C.PAGINATION.NEWER'|t|e }}</a>
+                    </li>
+                {% endif %}
+
+                {% for number in 1..page_count %}
+                    {% if number == current %}
+                        <li class="pager__item pager__item--current">
+                            <span class="pager__text active">{{ number }}</span>
+                        </li>
+                    {% else %}
+                        <li class="pager__item pager__item--num">
+                            <a class="pager__link" href="{{ number == 1 ? page.url : base_url ~ '/page' ~ config.system.param_sep ~ number }}">{{ number }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if current < page_count %}
+                    <li class="pager__item pager__item--next">
+                        <a class="pager__link" rel="next" href="{{ base_url ~ '/page' ~ config.system.param_sep ~ ( current + 1 ) }}">{{ 'THEME_C.PAGINATION.OLDER'|t|e }}</a>
+                    </li>
+                {% endif %}
+            </ul>
+            </div>
+        {% endif %}
+
+
+{% endblock %}

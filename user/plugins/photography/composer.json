@@ -1,0 +1,25 @@
+{
+  "name": "bitstarr/photography",
+  "type": "grav-plugin",
+  "description": "Photo portfolio infrastructure",
+  "version": "1.0.0",
+  "keywords": ["plugin"],
+  "homepage": "https://github.com/bitstarr/grav-plugin-photography",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Sebastian Laube",
+      "email": "hello@sebastianlaube.de",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": ">=8.3.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Grav\\Plugin\\Photography\\": "classes/"
+    },
+    "classmap":  ["photography.php"]
+  }
+}

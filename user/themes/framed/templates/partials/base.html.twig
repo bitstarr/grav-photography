@@ -1,0 +1,146 @@
+{% spaceless %}
+    {% set body_classes = [
+        body_classes|default( '' ),
+        tpl_body_classes|default(''),
+        header.body_classes,
+    ]|join( ' ' )|trim %}
+    {% set theme_config = attribute(config.themes, config.system.pages.theme) %}
+
+    {% set doc_title = '' %}
+    {% if header.title and page.slug != 'home' %}
+        {% set doc_title = header.title|e('html') ~ ' - ' %}
+    {% endif %}
+    {% if title_overwrite != null %}
+        {% set doc_title = title_overwrite ~ ' - ' %}
+    {% endif %}
+    {% set doc_title = doc_title ~ site.title|e('html') %}
+    {% set photos_page = grav.pages.find( '/photos' ) %}
+{% endspaceless %}
+<!DOCTYPE html>
+<html lang="{{ grav.language.getActive ?: grav.config.site.default_lang }}" class="no-js">
+<head>
+{% block head %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ doc_title }}</title>
+
+    {% include 'partials/metadata.html.twig' %}
+    <link rel="canonical" href="{{ page.url(true, true) }}">
+    {% if photos_page %}
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ photos_page.url( true )|trim( '/', 'right' ) }}.rss">
+    {% endif %}
+{% endblock head %}
+
+<script type="module">
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+</script>
+
+{% block stylesheets -%}
+    {% do assets.addCss('theme://dist/css/main.css', 100) %}
+    {%- if page.header.page_css %}
+        {% do assets.addCss('theme://dist/css/' ~ page.header.page_css ~ '.css', 99) %}
+    {% endif -%}
+{% endblock -%}
+
+<link rel="stylesheet"
+    href="{{ url( 'theme://dist/css/fonts.css' )}}"
+    media="print" onload="this.media='all'">
+<noscript>
+    <link rel="stylesheet" href="{{ url( 'theme://dist/css/fonts.css' )}}">
+</noscript>
+
+{% block javascripts %}
+    {# must run before first render (pagereveal), hence inline in <head> #}
+    {% do assets.addJs('theme://dist/js/view-transition.js', { loading: 'inline', priority: 200 }) %}
+    {# {% do assets.addJs('theme://dist/js/main.js', { group:'bottom', priority: 101 }) %} #}
+    {% if config.site.env.state == 'dev' %}
+        {% do assets.addJs('theme://dist/js/dev.js', { group:'bottom' }) %}
+    {% endif %}
+{% endblock %}
+
+{% block assets deferred %}
+    {{ assets.css()|raw }}
+    {{ assets.js()|raw }}
+{% endblock %}
+
+{%- if config.site.env.state == 'production' %}
+    {# {% include 'partials/matomo.html.twig' %} #}
+{% else %}
+    <link rel="icon" href="{{ url('theme://assets/favicons/favicon.php') }}?letter={{ site.title|first }}&env={{ config.site.env.state }}">
+    <meta name="robots" content="noindex,nofollow">
+{% endif -%}
+
+</head>
+<body id="top" class="{{ body_classes }}">
+
+{% block header %}
+    <header class="header wrapping">
+        <a href="#content" class="skiplink visually-hidden">{{ 'THEME_C.A11Y.SKIP2CONTENT'|t|e }}</a>
+
+        <div class="wrapped">
+            <a class="logo" href="{{ home_url }}">
+                {{ svg('logo', 'icon')|raw }}
+                <span class="vh">{{ site.title }}</span>
+            </a>
+
+            {% block header_navigation %}
+                {% include 'partials/navigation.html.twig' %}
+            {% endblock %}
+            {% include 'partials/langswitcher.html.twig' %}
+        </div>
+    </header>
+{% endblock %}
+
+<main class="main" id="content">
+    {% block body %}
+        {% block content %}{% endblock %}
+    {% endblock %}
+</main>
+
+{% block footer %}
+    <footer class="footer wrapping" id="footer">
+        <a href="#top" class="skiplink visually-hidden">
+            {{ 'THEME_C.A11Y.SKIP2TOP'|t|e }}
+        </a>
+        <div class="wrapped">
+            <nav class="footer__nav" aria-label="{{ 'THEME_C.NAV.FOOTER'|t|e }}">
+                <ul class="menu">
+                <li class="item">
+                    <a href="{{ photos_page.url( true )|trim( '/', 'right' ) }}.rss" class="link">
+                        {{ svg( 'rss' )|raw }}
+                        <span class="vh">RSS Feed</span>
+                    </a>
+                </li>
+                {% set menuItems = page.collection( {
+                    items: {
+                        '@taxonomy.navarea': 'footer'
+                    },
+                    order: {
+                        by: default
+                    }
+                } ) %}
+                {% for item in menuItems %}
+                    <li class="item">
+                        <a href="{{ item.url }}" class="link">{{ item.menu }}</a>
+                    </li>
+                {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="social">
+                <p class="item">
+                    <a href="https://sebastianlaube.de" class="link">
+                        Sebastian Laube
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block bottom %}
+    {{ assets.js('bottom')|raw }}
+{% endblock %}
+</body>
+</html>

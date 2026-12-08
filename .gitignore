@@ -1,0 +1,13 @@
+/**
+!/.gitignore
+!/.ddev/
+!/.ddev/config.yaml
+!/.ddev/nginx_full/
+!/.ddev/nginx_full/nginx-site.conf
+!/.ddev/*.sh
+!/.ddev/Makefile
+!/user/
+!/user/**
+!/.htaccess
+!/Makefile
+!/readme.md

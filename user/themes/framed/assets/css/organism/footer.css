@@ -1,0 +1,57 @@
+.footer {
+    /*
+        API:
+        --o-footer-ink          text color
+        --o-footer-surface      background color
+        --o-footer-link         link text color
+        --o-footer-hover        hover link text color
+    */
+    --_bg: var( --o-footer-surface, var( --global-primary) );
+    --_txt: var( --o-footer-ink, var( --global-onPrimary ) );
+    --link-color: var( --o-footer-link, currentcolor );
+    --link-hover: var( --o-footer-hover );
+
+    padding-top: var( --gap-m );
+    padding-bottom: var( --gap-m );
+
+
+    .wrapped {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        font-size: .9em;
+    }
+
+    &__nav {
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .item + .item {
+            margin-left: 1ex;
+            padding-left: 1ex;
+            border-left: 1px solid;
+        }
+
+        .link {
+            display: block;
+            line-height: 1.1;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .social {
+        display: flex;
+        align-items: center;
+
+        .link {
+            padding: var( --gap-xs );
+        }
+    }
+}

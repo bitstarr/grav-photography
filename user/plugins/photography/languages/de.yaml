@@ -1,0 +1,59 @@
+PLUGIN_PHOTOGRAPHY:
+  # Plugin configuration
+  AUTO_TITLE_DATE_FORMAT: Datumsformat für automatischen Titel
+  AUTO_TITLE_DATE_FORMAT_HELP: 'PHP-date()-Format, das als Fototitel verwendet wird, wenn kein Titel eingegeben ist, z. B. Y-m-d H:i oder d.m.Y H:i'
+
+  # Shared
+  PUBLISHED: Veröffentlicht
+  TITLE: Titel
+  TAB_CONTENT: Inhalt
+  TRANSLATION_DE: Deutsch
+
+  # Photos
+  PHOTOS:
+    NEW: Neues Foto
+    DESCRIPTION: Beschreibung
+    TITLE_HELP: Leer lassen, um das Aufnahmedatum als Titel zu verwenden
+    TAGS: Schlagwörter
+    LOCATION: Aufnahmeort
+    COUNTRY: Land
+    COUNTRY_HELP: 'ISO-3166-1-alpha-2-Code, z. B. DE, IS, JP'
+    PLACE: Ort
+    PLACE_PLACEHOLDER: 'z. B. Reykjavík, Hafen'
+    DESCRIPTION_DE: Beschreibung (DE)
+    DESCRIPTION_DE_HELP: Leer lassen, um die englische Beschreibung zu verwenden.
+    TAB_FILES: Dateien
+    IMAGE: Masterbild
+    IMAGE_HELP: Hochauflösendes Master; die Web-Größen werden aus dieser Datei erzeugt
+    RAW: RAW-Datei (optional)
+    ALLOW_ORIGINAL_DOWNLOAD: Download des Originals erlauben
+    ALLOW_ORIGINAL_DOWNLOAD_HELP: Blendet nur den Download-Link auf der Website ein oder aus
+    TAB_EXIF: EXIF
+    EXIF_INFO: 'Wird beim Speichern aus den EXIF-Daten des Masterbilds gelesen. Ein neu hochgeladenes Masterbild überschreibt diese Felder; andernfalls werden nur leere Felder befüllt, sodass manuelle Korrekturen erhalten bleiben.'
+    CAPTURE_DATE: Aufnahmedatum
+    CAMERA: Kamera
+    CAMERA_PLACEHOLDER: 'z. B. Fujifilm X-T5'
+    LENS: Objektiv
+    LENS_PLACEHOLDER: 'z. B. XF 16-55mm F2.8 R LM WR'
+    SHUTTER: Belichtungszeit
+    APERTURE: Blende (f/)
+    ISO: ISO
+    FOCAL_LENGTH: Brennweite (mm)
+
+  # Albums
+  ALBUMS:
+    NEW: Neues Album
+    SLUG: Slug
+    SLUG_HELP: URL-Segment unterhalb von /collections. Leer lassen, um ihn aus dem Titel abzuleiten.
+    INTRO: Intro
+    DATE: Datum
+    DATE_HELP: Bestimmt die Sortierung im Frontend
+    TITLE_DE: Titel (DE)
+    TITLE_DE_HELP: Leer lassen, um den englischen Titel zu verwenden.
+    INTRO_DE: Intro (DE)
+    TAB_PHOTOS: Fotos
+    PHOTOS: Fotos
+    PHOTOS_HELP: 'Fotos in der Bibliothek anklicken, um sie hinzuzufügen oder zu entfernen. Per Drag & Drop (oder mit ‹ ›) umsortieren.'
+    TAB_COVER: Titelbild
+    COVER: Titelbild
+    COVER_HELP: Leer lassen, um das erste Foto des Albums zu verwenden.

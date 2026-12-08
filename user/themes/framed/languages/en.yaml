@@ -1,0 +1,46 @@
+THEME_C:
+  A11Y:
+    SKIP2CONTENT: Skip to content
+    SKIP2TOP: Back to top
+  NAV:
+    SR_MAIN: Main
+    FOOTER: Footer
+  SITE:
+    ENV_STATUS: Environment Status
+    ENV_PROD: Production
+    ENV_STG: Stage
+    ENV_PRV: Preview
+    ENV_DEV: Development
+  PAGE:
+    SYSTEMIC: This is a system page. You can't do anything here.
+  PAGINATION:
+    NEWER: Newer
+    OLDER: Older
+  PHOTOS:
+    LOCATION: Location
+    CAPTURED: Captured
+    CAMERA: Camera
+    LENS: Lens
+    SHUTTER: Shutter
+    APERTURE: Aperture
+    ISO: ISO
+    FOCAL_LENGTH: Focal length
+    DOWNLOAD_IMAGE: Download image
+    DOWNLOAD_RAW: Download RAW photo
+    DOWNLOAD: Download
+    LICENCE: Licence
+    LICENCE_ATTR: "Attribution:<br> Sebastian Laube"
+    LICENCE_NC: Free for non-commercial use
+    LICENCE_NOAI: No AI training
+    LICENCE_AFA: No Nazi shit
+    LICENCE_VIEW: View licence
+    LICENCE_REQUEST: Request commercial use
+    REQUEST_SUBJECT: Request to use a photo
+    REQUEST_BODY: "ID %s\nIntended use\nScope\nPrint run/reach\nDuration of use"
+  VIDEO:
+    EMBEDDED_VIDEO: Embedded Video
+    PRIVACY: Here you will find embedded external content. If you load this content, personal data will be transferred to this platform and possibly to other third parties.
+    LOAD_ONCE: Load once
+    LOAD_ALWAYS: Always load
+    WATCH_AT_YT: Watch on YouTube
+    WATCH_AT_VIMEO: Watch on Vimeo

@@ -1,0 +1,22 @@
+.navigation {
+    .menu {
+        --link-color: currentcolor;
+
+        display: flex;
+        flex-wrap: wrap;
+
+        .link {
+            display: block;
+            padding: .3em;
+
+            &:hover,
+            &:focus {
+                text-decoration: underline;
+            }
+        }
+
+        .active {
+            text-decoration: underline;
+        }
+    }
+}

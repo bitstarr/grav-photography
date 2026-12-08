@@ -1,0 +1,58 @@
+.polaroid {
+    --link-color: currentcolor;
+    --link-hover: currentcolor;
+
+    position: relative;
+    display: grid;
+    grid-template-areas: 'thumb';
+    height: 100%;
+    width: 100%;
+
+    .image {
+        grid-area: thumb;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .caption {
+        grid-area: thumb;
+        place-self: end;
+        font-size: var( --size--1 );
+        text-align: end;
+        transition: opacity .2s;
+    }
+
+    .link {
+        padding: var( --gap-xs );
+        padding-inline-end: 0;
+        background-color: var( --global-fill );
+        text-box: cap alphabetic;
+        box-decoration-break: clone;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    .location {
+        white-space: nowrap;
+    }
+
+    @media (pointer: fine) {
+        .caption {
+            opacity: 0;
+            transition: opacity .3s;
+        }
+        .caption:hover,
+        .caption:focus-within {
+            opacity: 1;
+        }
+
+        :where( [data-names=true] ) & .caption {
+            opacity: 1;
+        }
+    }
+}

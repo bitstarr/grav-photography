@@ -1,0 +1,309 @@
+title: 'Photos'
+description: 'Photos – one folder per photo with master image, optional RAW and metadata'
+type: flex-objects
+
+# Flex Configuration
+config:
+  # Administration Configuration
+  admin:
+    # Admin router (optional)
+    router:
+      path: '/photos'
+
+    # Admin menu (optional)
+    menu:
+      list:
+        route: '/photos'
+        title: 'Photos'
+        icon: fa-camera
+        # Authorization to collection admin
+        authorize: ['admin.photos.list', 'admin.super']
+        # Priority -10 .. 10 (highest goes up)
+        priority: 2
+
+    # Admin template type / folder
+    template: default
+
+    # Permissions
+    permissions:
+      # Primary permissions
+      admin.photos:
+        type: crudpl
+        label: 'Photos'
+
+    # List view
+    list:
+      title: title
+      fields:
+        published:
+          field:
+            type: toggle
+            label: PLUGIN_PHOTOGRAPHY.PUBLISHED
+          width: 8
+        image:
+          width: 8
+        title:
+          link: edit
+        country:
+          width: 8
+        place:
+        capture_date:
+          width: 15
+          link: edit
+      options:
+        per_page: 50
+        order:
+          by: capture_date
+          dir: desc
+
+    # Edit View
+    edit:
+      title:
+        template: '{{ object.title ?? ''PLUGIN_PHOTOGRAPHY.PHOTOS.NEW''|tu }}'
+
+    # Preview View
+    preview:
+      enabled: false
+      route:
+
+    # Data Export
+    export:
+      enabled: true
+      method: 'jsonSerialize'
+      formatter:
+        class: 'Grav\Framework\File\Formatter\YamlFormatter'
+      filename: 'photos'
+
+  # Site Configuration
+  site:
+    templates:
+      collection:
+        # Lookup for the template layout files for collections of objects
+        paths:
+          - 'flex/{TYPE}/collection/{LAYOUT}{EXT}'
+      object:
+        # Lookup for the template layout files for objects
+        paths:
+          - 'flex/{TYPE}/object/{LAYOUT}{EXT}'
+      defaults:
+        # Default template {TYPE}; overridden by filename of this blueprint if template folder exists
+        type: 'photos'
+        # Default template {LAYOUT}; can be overridden in render calls (usually Twig in templates)
+        layout: default
+
+  # Data Configuration
+  data:
+    # Object class to be used, allowing custom methods for the object
+    object: 'Grav\Plugin\Photography\Flex\Types\Photos\PhotosObject'
+    # Collection class to be used, allowing custom methods for the collections
+    collection: 'Grav\Plugin\Photography\Flex\Types\Photos\PhotosCollection'
+    # Index class to be used, works as a quick database-like lookup index
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    # Default ordering for site collections
+    ordering:
+      capture_date: DESC
+    storage:
+      # One folder per photo: user/data/photos/{KEY}/photo.yaml + master image + optional RAW
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          # YAML keeps the data file hand-editable (multi-line markdown description)
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: user-data://photos
+        # Name of the data file inside each photo folder (-> photo.yaml)
+        file: photo
+    search:
+      # Search options
+      options:
+        contains: 1
+      # Fields to be searched
+      fields:
+        - title
+        - description
+        - country
+        - place
+        - tags
+        - camera
+        - lens
+
+form:
+  validation: loose
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+
+        # ------------------------------------------------------------------
+        content:
+          type: tab
+          title: PLUGIN_PHOTOGRAPHY.TAB_CONTENT
+          fields:
+            published:
+              type: toggle
+              label: PLUGIN_PHOTOGRAPHY.PUBLISHED
+              highlight: 1
+              default: 0
+              options:
+                1: PLUGIN_ADMIN.YES
+                0: PLUGIN_ADMIN.NO
+              validate:
+                type: bool
+                required: true
+
+            title:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.TITLE
+              help: PLUGIN_PHOTOGRAPHY.PHOTOS.TITLE_HELP
+
+            description:
+              type: markdown
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.DESCRIPTION
+
+            tags:
+              type: selectize
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.TAGS
+              allowEmptyOption: true
+              validate:
+                type: commalist
+
+            location_section:
+              type: section
+              title: PLUGIN_PHOTOGRAPHY.PHOTOS.LOCATION
+              underline: true
+
+            country:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.COUNTRY
+              help: PLUGIN_PHOTOGRAPHY.PHOTOS.COUNTRY_HELP
+              size: x-small
+              validate:
+                pattern: '[A-Z]{2}'
+
+            place:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.PLACE
+              placeholder: PLUGIN_PHOTOGRAPHY.PHOTOS.PLACE_PLACEHOLDER
+
+            # Translations keyed by language code: translations.<lang>.<field>.
+            # Empty fields fall back to the default (English) values above, see TranslatableTrait::getTranslated().
+            _translation_de:
+              type: section
+              title: PLUGIN_PHOTOGRAPHY.TRANSLATION_DE
+              underline: true
+              fields:
+
+                translations.de.description:
+                  type: markdown
+                  label: PLUGIN_PHOTOGRAPHY.PHOTOS.DESCRIPTION_DE
+                  help: PLUGIN_PHOTOGRAPHY.PHOTOS.DESCRIPTION_DE_HELP
+
+        # ------------------------------------------------------------------
+        files:
+          type: tab
+          title: PLUGIN_PHOTOGRAPHY.PHOTOS.TAB_FILES
+          fields:
+            image:
+              type: file
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.IMAGE
+              help: PLUGIN_PHOTOGRAPHY.PHOTOS.IMAGE_HELP
+              destination: 'self@'
+              multiple: false
+              limit: 1
+              filesize: 100
+              accept:
+                - image/jpeg
+                - image/png
+                - image/webp
+                - image/tiff
+
+            raw:
+              type: file
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.RAW
+              destination: 'self@'
+              multiple: false
+              limit: 1
+              filesize: 200
+              accept:
+                - .dng
+                - .cr2
+                - .CR2
+                - .cr3
+                - .nef
+                - .arw
+                - .raf
+                - .orf
+                - .rw2
+
+            allow_original_download:
+              type: toggle
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.ALLOW_ORIGINAL_DOWNLOAD
+              help: PLUGIN_PHOTOGRAPHY.PHOTOS.ALLOW_ORIGINAL_DOWNLOAD_HELP
+              highlight: 1
+              default: 1
+              options:
+                1: PLUGIN_ADMIN.YES
+                0: PLUGIN_ADMIN.NO
+              validate:
+                type: bool
+
+        # ------------------------------------------------------------------
+        exif:
+          type: tab
+          title: PLUGIN_PHOTOGRAPHY.PHOTOS.TAB_EXIF
+          fields:
+            exif_info:
+              type: display
+              markdown: true
+              content: PLUGIN_PHOTOGRAPHY.PHOTOS.EXIF_INFO
+
+            capture_date:
+              type: datetime
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.CAPTURE_DATE
+              validate:
+                type: datetime
+
+            camera:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.CAMERA
+              placeholder: PLUGIN_PHOTOGRAPHY.PHOTOS.CAMERA_PLACEHOLDER
+
+            lens:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.LENS
+              placeholder: PLUGIN_PHOTOGRAPHY.PHOTOS.LENS_PLACEHOLDER
+
+            shutter:
+              type: text
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.SHUTTER
+              placeholder: '1/250'
+              size: small
+              validate:
+                pattern: '(\d+/\d+|\d+(\.\d+)?)'
+
+            aperture:
+              type: number
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.APERTURE
+              placeholder: '5.6'
+              size: x-small
+              validate:
+                type: number
+                min: 0.7
+                step: 0.1
+
+            iso:
+              type: number
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.ISO
+              size: x-small
+              validate:
+                type: int
+                min: 1
+
+            focal_length:
+              type: number
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.FOCAL_LENGTH
+              size: x-small
+              validate:
+                type: number
+                min: 1
+                step: 0.1

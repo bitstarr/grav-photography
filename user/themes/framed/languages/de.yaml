@@ -1,0 +1,46 @@
+THEME_C:
+  A11Y:
+    SKIP2CONTENT: Zum Inhalt springen
+    SKIP2TOP: Nach oben
+  NAV:
+    SR_MAIN: Haupt
+    FOOTER: Fußzeile
+  SITE:
+    ENV_STATUS: Umgebungsstatus
+    ENV_PROD: Production
+    ENV_STG: Stage
+    ENV_PRV: Preview
+    ENV_DEV: Development
+  PAGE:
+    SYSTEMIC: Das ist eine System-Seite und du kannst hier nichts tun.
+  PAGINATION:
+    NEWER: Neuer
+    OLDER: Älter
+  PHOTOS:
+    LOCATION: Ort
+    CAPTURED: Zeitpunkt
+    CAMERA: Kamera
+    LENS: Objektiv
+    SHUTTER: Belichtungszeit
+    APERTURE: Blende
+    ISO: ISO
+    FOCAL_LENGTH: Brennweite
+    DOWNLOAD_IMAGE: Bild herunterladen
+    DOWNLOAD_RAW: RAW-Foto herunterladen
+    DOWNLOAD: Download
+    LICENCE: Lizenz
+    LICENCE_ATTR: "Namensnennung:<br> Sebastian Laube"
+    LICENCE_NC: Kostenlos für nicht-kommerzielle Zwecke
+    LICENCE_NOAI: Kein KI-Training
+    LICENCE_AFA: Kein Nazi-Scheiß
+    LICENCE_VIEW: Lizenz ansehen
+    LICENCE_REQUEST: Kommerzielle Nutzung anfragen
+    REQUEST_SUBJECT: Anfrage zur Nutzung eines Fotos
+    REQUEST_BODY: "ID %s\nGeplanter Verwendungszweck\nUmfang\nAuflage/Reichweite\nNutzungsdauer"
+  VIDEO:
+    EMBEDDED_VIDEO: Eingebettetes Video
+    PRIVACY: Hier befindet sich ein eingebetteter externer Inhalt. Wenn Sie diesen Inhalt laden, werden personenbezogene Daten an diese Plattform und eventuell weitere Dritte übertragen.
+    LOAD_ONCE: Inhalt einmal laden
+    LOAD_ALWAYS: Inhalte immer laden
+    WATCH_AT_YT: Bei YouTube ansehen
+    WATCH_AT_VIMEO: Bei Vimeo ansehen

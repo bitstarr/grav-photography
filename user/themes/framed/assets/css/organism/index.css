@@ -1,0 +1,16 @@
+.index {
+    display: grid;
+    gap: var( --gap-m );
+    max-width: 100rem;
+    margin-inline: auto;
+    margin-bottom: var( --gap-l );
+    padding-inline: var( --gap );
+
+    @media ( width > 40em ) {
+        grid-template-columns: repeat( auto-fill, minmax(17rem, 1fr) );
+
+        :where( [data-orientation=landscape] ) {
+            grid-column: span 2;
+        }
+    }
+}

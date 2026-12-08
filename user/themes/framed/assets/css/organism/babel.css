@@ -1,0 +1,29 @@
+.babel {
+    --link-color: currentcolor;
+
+    .list {
+        display: flex;
+        padding-inline: .3em;
+        font-size: var( --size--1 );
+        line-height: 1;
+        border: 1px solid var( --global-borderColor );
+        border-radius: .2em;
+    }
+
+    .active {
+        font-weight: 700;
+        --link-color: var( --orange );
+    }
+
+    .item {
+        &:focus {
+            outline: 2px solid;
+            outline-offset: 3px;
+        }
+    }
+
+    .link {
+        display: block;
+        padding: .3em;
+    }
+}

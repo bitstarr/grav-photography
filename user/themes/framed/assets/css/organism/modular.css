@@ -1,0 +1,5 @@
+.modular {
+    & + & {
+        margin-top: var( --gap-l );
+    }
+}

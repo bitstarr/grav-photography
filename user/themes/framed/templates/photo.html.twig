@@ -1,0 +1,151 @@
+{% set tpl_body_classes = 't-photo' %}
+{% extends 'partials/base.html.twig' %}
+
+{#
+    Detail page of a single photo.
+    `photo` (flex object) is provided by the photography plugin router,
+    `page` is the hidden child page "photo" of the photos listing.
+#}
+
+{% set listing = page.parent %}
+{% set filename = photo.image|default( {} )|keys|first %}
+{% set image = filename ? photo.media[filename] : null %}
+{% set og_image = image %}
+
+{% block head %}
+    {{ parent() }}
+    {# view transition: don't render the first frame before the stage (transition target) is parsed #}
+    {% if image %}
+        <link rel="expect" href="#stage" blocking="render">
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<article class="showcase">
+    {% if image %}
+        {# fit into 1600x1600, never upscale #}
+        {% set max_size = 1920 %}
+        {% set scale = min( 1, max_size / image.width, max_size / image.height ) %}
+        {% set display_w = ( image.width * scale )|round %}
+        {% set display_h = ( image.height * scale )|round %}
+        <figure class="stage" id="stage">
+            <img class="image"
+                src="{{ image.cropResize( display_w, display_h ).quality( 90 ).url }}"
+                width="{{ display_w }}"
+                height="{{ display_h }}"
+                alt="{{ photo.title|e }}"
+                fetchpriority="high"
+                decoding="sync"
+            >
+        </figure>
+    {% endif %}
+
+    <h1 class="title">
+        {{ photo.title|e }}
+    </h1>
+
+    <div class="info">
+        <div class="primer">
+            {# keys are translation keys below THEME_C.PHOTOS #}
+            {% set exif = {
+                'CAPTURED': photo.capture_date ? photo.capture_date|date( 'Y-m-d H:i' ),
+                'CAMERA': photo.camera,
+                'LENS': photo.lens,
+                'SHUTTER': photo.shutter ? photo.shutter ~ ' s',
+                'APERTURE': photo.aperture ? 'f/' ~ photo.aperture,
+                'ISO': photo.iso,
+                'FOCAL_LENGTH': photo.focal_length ? photo.focal_length ~ ' mm',
+            }|filter( v => v ) %}
+            {% if exif|length %}
+                <table class="exif">
+                    {% if photo.place or photo.country %}
+                    <tr class="row">
+                        <th class="label">{{ 'THEME_C.PHOTOS.LOCATION'|t }}</th>
+                        <td class="value">
+                            {{ [ photo.place, photo.country ]|filter( v => v )|join( ', ' )|e }}
+                        </td>
+                    </tr>
+                    {% endif %}
+                    {% for key, value in exif %}
+                    <tr class="row">
+                        <th class="label">{{ ('THEME_C.PHOTOS.' ~ key)|t }}</th>
+                        <td class="value">{{ value|e }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% endif %}
+
+            {% set description = photo.getTranslated( 'description' ) %}
+            {% if description %}
+                <div class="description textflow">
+                    {{ description|markdown }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="meta">
+            <div class="download">
+                {% if image and photo.allow_original_download %}
+                    <h2 class="vh">{{ 'THEME_C.PHOTOS.DOWNLOAD'|t }}</h2>
+                    <a class="button" href="{{ image.url }}" download>
+                        {{ svg('file-download')|raw }}
+                        {{ 'THEME_C.PHOTOS.DOWNLOAD_IMAGE'|t }}
+                    </a>
+                {% endif %}
+                {% if photo.raw %}
+                    <a class="button" href="{{ photo.media[photo.raw|first.name].url }}" download>
+                        {{ svg('file-download')|raw }}
+                        {{ 'THEME_C.PHOTOS.DOWNLOAD_RAW'|t }}
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="licence">
+                <h2 class="vh">{{ 'THEME_C.PHOTOS.LICENCE'|t }}</h2>
+
+                <ul class="terms">
+                    {% for term in [ 'attr', 'nc', 'noai', 'afa' ] %}
+                    <li class="item">
+                        {{ svg('licence-' ~ term)|raw }}
+                        <span class="label">
+                            {{ ('THEME_C.PHOTOS.LICENCE_' ~ term|upper)|t|raw }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="actions">
+                {% set licence_page = grav.pages.find( '/licence' ) %}
+                {% if licence_page %}
+                <p>
+                    <a class="link" href="{{ licence_page.url }}">
+                        {{ 'THEME_C.PHOTOS.LICENCE_VIEW'|t }}
+                    </a>
+                </p>
+                {% endif %}
+
+                <p>
+                    {% set mail_subject = 'THEME_C.PHOTOS.REQUEST_SUBJECT'|t %}
+                    {% set mail_body = 'THEME_C.PHOTOS.REQUEST_BODY'|t( photo.key ) %}
+                    <a class="link" href="{{ 'mailto:office@sebastianlaube.de'|safe_email }}?subject={{ mail_subject|url_encode }}&body={{ mail_body|url_encode }}">
+                        {{ 'THEME_C.PHOTOS.LICENCE_REQUEST'|t }}
+                    </a>
+                </p>
+            </div>
+
+            {% if photo.tags %}
+                <ul class="tags">
+                    {% for tag in photo.tags %}
+                        <li class="item">
+                            <span class="tag">
+                                {{ tag|e }}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+</article>
+{% endblock %}

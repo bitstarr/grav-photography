@@ -1,0 +1,59 @@
+PLUGIN_PHOTOGRAPHY:
+  # Plugin configuration
+  AUTO_TITLE_DATE_FORMAT: Auto title date format
+  AUTO_TITLE_DATE_FORMAT_HELP: 'PHP date() format used as photo title when no title is entered, e.g. Y-m-d H:i or d.m.Y H:i'
+
+  # Shared
+  PUBLISHED: Published
+  TITLE: Title
+  TAB_CONTENT: Content
+  TRANSLATION_DE: German
+
+  # Photos
+  PHOTOS:
+    NEW: New Photo
+    DESCRIPTION: Description
+    TITLE_HELP: Leave empty to use the capture date as title
+    TAGS: Tags
+    LOCATION: Location
+    COUNTRY: Country
+    COUNTRY_HELP: 'ISO 3166-1 alpha-2 code, e.g. DE, IS, JP'
+    PLACE: Place
+    PLACE_PLACEHOLDER: 'e.g. Reykjavík, Harbour'
+    DESCRIPTION_DE: Description (DE)
+    DESCRIPTION_DE_HELP: Leave empty to use the English description.
+    TAB_FILES: Files
+    IMAGE: Master image
+    IMAGE_HELP: High-resolution master; web sizes are derived from this file
+    RAW: RAW file (optional)
+    ALLOW_ORIGINAL_DOWNLOAD: Allow original download
+    ALLOW_ORIGINAL_DOWNLOAD_HELP: Only shows/hides the download link on the site
+    TAB_EXIF: EXIF
+    EXIF_INFO: 'Read from the master image EXIF data on save. Uploading a new master image overwrites these fields; otherwise only empty fields are filled, so manual corrections are kept.'
+    CAPTURE_DATE: Capture date
+    CAMERA: Camera
+    CAMERA_PLACEHOLDER: 'e.g. Fujifilm X-T5'
+    LENS: Lens
+    LENS_PLACEHOLDER: 'e.g. XF 16-55mm F2.8 R LM WR'
+    SHUTTER: Shutter speed
+    APERTURE: Aperture (f/)
+    ISO: ISO
+    FOCAL_LENGTH: Focal length (mm)
+
+  # Albums
+  ALBUMS:
+    NEW: New Album
+    SLUG: Slug
+    SLUG_HELP: URL segment below /collections. Leave empty to derive it from the title.
+    INTRO: Intro
+    DATE: Date
+    DATE_HELP: Determines the sorting in frontend
+    TITLE_DE: Title (DE)
+    TITLE_DE_HELP: Leave empty to use the English title.
+    INTRO_DE: Intro (DE)
+    TAB_PHOTOS: Photos
+    PHOTOS: Photos
+    PHOTOS_HELP: 'Click photos in the library to add or remove them. Drag (or use ‹ ›) to reorder.'
+    TAB_COVER: Cover
+    COVER: Cover
+    COVER_HELP: Leave empty to use the first photo of the album.

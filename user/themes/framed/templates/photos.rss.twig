@@ -1,0 +1,60 @@
+{#
+    RSS feed of the latest published photos: /photos.rss (/de/photos.rss for German).
+    Same collection and ordering as photos.html.twig, newest capture date first.
+#}
+{%- set limit = 20 -%}
+{%- set feed_url = page.url( true )|trim( '/', 'right' ) ~ '.rss' -%}
+{%- set listing_url = page.url( true )|trim( '/', 'right' ) -%}
+{%- set lang = grav.language.getActive ?: grav.config.site.default_lang -%}
+
+{%- set photos = grav.get('flex')
+    .collection( 'photos' )
+    .filterBy( { 'published': true } )
+    .sort( { capture_date: 'DESC' } )
+    .limit( 0, limit )
+-%}
+
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+    <title>{{ site.title }}</title>
+    <link>{{ listing_url|e }}</link>
+    <atom:link href="{{ feed_url|e }}" rel="self" type="application/rss+xml"/>
+    <description>{{ ( page.header.metadata.description|default( site.metadata.description )|default( site.title ) )|e }}</description>
+    <language>{{ lang|e }}</language>
+    {%- set newest = photos|first %}
+    {%- if newest and newest.capture_date %}
+    <lastBuildDate>{{ newest.capture_date|date( 'r' ) }}</lastBuildDate>
+    {%- endif %}
+
+    {%- for photo in photos %}
+        {%- set filename = photo.image|default( {} )|keys|first %}
+        {%- set image = filename ? photo.media[filename] : null %}
+        {%- if image %}
+            {%- set link = listing_url ~ '/' ~ photo.key %}
+            {#- fit into 1200x1200, never upscale -#}
+            {%- set scale = min( 1, 1200 / image.width, 1200 / image.height ) %}
+            {%- set w = ( image.width * scale )|round %}
+            {%- set h = ( image.height * scale )|round %}
+            {%- set image_url = uri.base ~ image.cropResize( w, h ).quality( 85 ).url %}
+            {%- set location = [ photo.place, photo.country ]|filter( v => v )|join( ', ' ) %}
+            {%- set description = photo.getTranslated( 'description' ) %}
+            {%- set html %}
+                <p><a href="{{ link|e }}"><img src="{{ image_url|e }}" width="{{ w }}" height="{{ h }}" alt="{{ photo.title|e }}"></a></p>
+                {% if location %}<p>{{ location|e }}</p>{% endif %}
+                {% if description %}{{ description|markdown }}{% endif %}
+            {%- endset %}
+    <item>
+        <title>{{ photo.title|e }}</title>
+        <link>{{ link|e }}</link>
+        <guid isPermaLink="true">{{ link|e }}</guid>
+        {%- if photo.capture_date %}
+        <pubDate>{{ photo.capture_date|date( 'r' ) }}</pubDate>
+        {%- endif %}
+        <description>{{ html|trim|e }}</description>
+        <media:content url="{{ image_url|e }}" medium="image" type="{{ image.mime|default( 'image/jpeg' )|e }}" width="{{ w }}" height="{{ h }}"/>
+    </item>
+        {%- endif %}
+    {%- endfor %}
+</channel>
+</rss>

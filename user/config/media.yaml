@@ -1,0 +1,35 @@
+# Additional media types (merged with system/config/media.yaml)
+# RAW camera formats, used by the photography plugin (optional RAW file per photo)
+types:
+  dng:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-adobe-dng
+  cr2:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-canon-cr2
+  cr3:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-canon-cr3
+  nef:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-nikon-nef
+  arw:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-sony-arw
+  raf:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-fuji-raf
+  orf:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-olympus-orf
+  rw2:
+    type: file
+    thumb: media/thumb.png
+    mime: image/x-panasonic-rw2

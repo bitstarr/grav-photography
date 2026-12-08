@@ -1,0 +1,32 @@
+# Grav Specific
+accounts/*
+!accounts/.*
+data/*
+!data/.*
+# !data/flex-objects
+plugins/*
+!plugins/.*
+!plugins/photography/
+versions.yaml
+
+# grav 2.0
+accounts/.htaccess
+config/.htaccess
+data/.htaccess
+env/.htaccess
+api-private.php
+security-private.php
+
+# OS Generated
+.DS_Store*
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*Zone.Identifier
+
+# phpstorm
+.idea/*

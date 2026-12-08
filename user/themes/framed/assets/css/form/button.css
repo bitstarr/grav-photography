@@ -1,0 +1,78 @@
+.button {
+    /*
+        API:
+        --button-color
+        --button-bg
+        --button-colorHover
+        --button-bgHover
+        --button-borderWidth
+        --button-borderColor
+        --button-iconSize
+    */
+    --_base-color: var( --button-color, var( --global-onPrimary ) );
+    --_base-bg: var( --button-bg, var( --global-primary ) );
+    --_color: var( --_base-color );
+    --_bg: var( --_base-bg );
+    --_colorHover: var( --button-colorHover, var( --_base-color ) );
+    --_bgHover: var( --button-bgHover, oklch( from var( --_base-bg ) calc( l * .8 ) c h ) );
+    --_borderWidth: var( --button-borderWidth, .15em );
+    --_borderColor: var( --button-borderColor, var( --_bg ) );
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    padding: .5em 1em;
+
+    text-decoration: none;
+    letter-spacing: .05ch;
+
+    color: var( --_color );
+    background: var( --_bg );
+
+    border-width: var( --_borderWidth );
+    border-style: solid;
+    border-color: var( --_borderColor );
+    border-radius: var( --global-radius );
+
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s, scale .2s;
+
+    a& {
+        text-decoration: none;
+    }
+
+    &:hover,
+    &:focus {
+        --_color: var( --_colorHover );
+        --_bg: var( --_bgHover );
+    }
+
+    &:active {
+        transform: scale( 99% );
+        transition: background-color .2s, border-color .2s, scale .2s;
+    }
+    .icon {
+        height: var( --button-iconSize, 1.5cap );
+        width: auto;
+        flex: none;
+    }
+
+    &.is-small {
+        --_padding: .3em .5em;
+    }
+
+    &.is-quiet {
+        --_color: inherit;
+        --_colorHover: var( --global-hover );
+        --_bg: transparent;
+        --_bgHover: transparent;
+        --_borderColor: transparent;
+    }
+
+    &.is-ghost {
+        --_color: var( --_base-bg );
+        --_bg: transparent;
+        --_borderColor: var( --_base-bg );
+    }
+}

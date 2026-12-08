@@ -1,0 +1,64 @@
+{% set tpl_body_classes = 't-page' %}
+{% extends 'partials/base.html.twig' %}
+
+{#
+    Detail page of a single album.
+    `album` (flex object) is provided by the photography plugin router,
+    `page` is the hidden child page "album" of the collections listing.
+#}
+
+{% set photos = album.getPhotos() %}
+{% set album_title = album.getTranslated( 'title' ) %}
+{% set album_intro = album.getTranslated( 'intro' ) %}
+{% set photos_page = grav.pages.find( '/photos' ) %}
+{% set cover = album.getCover() %}
+{% set cover_filename = cover ? cover.image|default( {} )|keys|first : null %}
+{% set og_image = cover_filename ? cover.media[cover_filename] : null %}
+
+{% block content %}
+    <div class="modular wrapping">
+        <h1 class="headline">
+            {{ album_title|e }}
+        </h1>
+
+        {% if album_intro %}
+            <div class="textflow">
+                {{ album_intro|markdown }}
+            </div>
+        {% endif %}
+    </div>
+
+    {% if photos and photos|length %}
+        <ul class="index modular">
+            {% for photo in photos %}
+                {% set filename = photo.image|default( {} )|keys|first %}
+                {% set image = filename ? photo.media[filename] : null %}
+                {% if image %}
+                    {% set is_landscape = image.width >= image.height %}
+                    {% set thumb_w = is_landscape ? 800 : 400 %}
+                    {% set thumb_h = 600 %}
+                    <li class="item" data-orientation="{{ is_landscape ? 'landscape' : 'portrait' }}">
+                        <figure class="polaroid">
+                            <img class="image"
+                                src="{{ image.cropZoom( thumb_w, thumb_h ).url }}"
+                                width="{{ thumb_w }}"
+                                height="{{ thumb_h }}"
+                                alt="{{ photo.title|e }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption class="caption">
+                                {% if photos_page %}<a class="link" href="{{ photos_page.url|trim( '/', 'right' ) ~ '/' ~ photo.key }}">{% endif %}
+                                    <span class="title">{{ photo.title|e }}</span>
+                                    {% if photo.place or photo.country %}
+                                        / <span class="location">{{ [ photo.place, photo.country ]|filter( v => v )|join( ', ' )|e }}</span>
+                                    {% endif %}
+                                {% if photos_page %}</a>{% endif %}
+                            </figcaption>
+                        </figure>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

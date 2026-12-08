@@ -1,0 +1,19 @@
+title: 'Photos by Sebastian Laube'
+default_lang: en
+author:
+  name: ''
+  email: ''
+metadata:
+  generator: ''
+  description: ''
+summary:
+  enabled: true
+  format: short
+  size: 200
+  delimiter: '==='
+blog:
+  route: /blog
+taxonomies:
+  - navarea
+env:
+  state: production

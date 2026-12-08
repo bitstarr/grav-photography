@@ -1,0 +1,28 @@
+/* front page specific stuff */
+.t-home {
+    .main  {
+        display: grid;
+        align-items: center;
+        gap: var( --gap-l);
+        min-height: 90vh;
+        padding-block: var( --gap-l );
+    }
+
+    .preview .calltoaction {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20rem;
+        padding: var( --gap-m );
+        font-size: var( --size-3 );
+        background: light-dark(#0001, #fff1 );
+    }
+}
+
+.home {
+    &-intro {
+        --global-lineHeight: calc( 1em + .75rem );
+        max-width: 40rem;
+        font-size: var( --size-4 );
+    }
+}
