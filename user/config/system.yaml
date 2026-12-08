@@ -22,6 +22,7 @@ languages:
   default_lang: en
   include_default_lang: false
   include_default_lang_file_extension: false
+  http_accept_language: true
 
 cache:
   gzip: true
