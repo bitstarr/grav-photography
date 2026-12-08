@@ -65,7 +65,7 @@
 {% endblock %}
 
 {%- if config.site.env.state == 'production' %}
-    {# {% include 'partials/matomo.html.twig' %} #}
+    <link rel="icon" href="/favicon.svg">
 {% else %}
     <link rel="icon" href="{{ url('theme://assets/favicons/favicon.php') }}?letter={{ site.title|first }}&env={{ config.site.env.state }}">
     <meta name="robots" content="noindex,nofollow">
