@@ -3,7 +3,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 90svh;
         padding: var( --gap );
         background: #222;
         view-transition-name: photo;
@@ -12,6 +11,10 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        @media ( width >  32em ) {
+            height: 90svh;
         }
     }
 
