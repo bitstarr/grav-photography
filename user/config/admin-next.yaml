@@ -1,12 +1,14 @@
 ui:
   branding:
     mode: custom
-    text: Grav
-    logoLight: ''
-    logoDark: ''
-    title: ''
+    text: Photo
+    logoLight: logo.svg
+    logoDark: logo.svg
+    logoHeight: 0
+    title: 'Admin'
     subtitle: ''
     showPoweredBy: false
+    showCredit: true
     favicon: ''
   defaults:
     colorMode: ''
@@ -30,4 +32,3 @@ ui:
     autoSaveToolbarUndo: true
     autoSaveBatchWindowMs: 0
     collabEnabled: true
-
