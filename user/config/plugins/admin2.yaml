@@ -2,3 +2,4 @@ notifications:
   dashboard_banner: false
   dashboard: false
   feed: false
+route: '/verwaltung'
