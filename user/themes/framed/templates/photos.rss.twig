@@ -1,6 +1,6 @@
 {#
     RSS feed of the latest published photos: /photos.rss (/de/photos.rss for German).
-    Same collection and ordering as photos.html.twig, newest capture date first.
+    Same collection and ordering as photos.html.twig, newest publish date first (then capture date).
 #}
 {%- set limit = 20 -%}
 {%- set feed_url = page.url( true )|trim( '/', 'right' ) ~ '.rss' -%}
@@ -10,7 +10,7 @@
 {%- set photos = grav.get('flex')
     .collection( 'photos' )
     .filterBy( { 'published': true } )
-    .sort( { capture_date: 'DESC' } )
+    .sort( { publish_date: 'DESC', capture_date: 'DESC' } )
     .limit( 0, limit )
 -%}
 
@@ -23,8 +23,9 @@
     <description>{{ ( page.header.metadata.description|default( site.metadata.description )|default( site.title ) )|e }}</description>
     <language>{{ lang|e }}</language>
     {%- set newest = photos|first %}
-    {%- if newest and newest.capture_date %}
-    <lastBuildDate>{{ newest.capture_date|date( 'r' ) }}</lastBuildDate>
+    {%- set newest_date = newest ? newest.publish_date|default( newest.capture_date ) : null %}
+    {%- if newest_date %}
+    <lastBuildDate>{{ newest_date|date( 'r' ) }}</lastBuildDate>
     {%- endif %}
 
     {%- for photo in photos %}
@@ -48,8 +49,9 @@
         <title>{{ photo.title|e }}</title>
         <link>{{ link|e }}</link>
         <guid isPermaLink="true">{{ link|e }}</guid>
-        {%- if photo.capture_date %}
-        <pubDate>{{ photo.capture_date|date( 'r' ) }}</pubDate>
+        {%- set pub_date = photo.publish_date|default( photo.capture_date ) %}
+        {%- if pub_date %}
+        <pubDate>{{ pub_date|date( 'r' ) }}</pubDate>
         {%- endif %}
         <description>{{ html|trim|e }}</description>
         <media:content url="{{ image_url|e }}" medium="image" type="{{ image.mime|default( 'image/jpeg' )|e }}" width="{{ w }}" height="{{ h }}"/>

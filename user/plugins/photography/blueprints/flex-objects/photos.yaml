@@ -47,13 +47,17 @@ config:
         country:
           width: 8
         place:
+        publish_date:
+          width: 15
+          link: edit
         capture_date:
           width: 15
           link: edit
       options:
         per_page: 50
+        # capture_date is added as secondary key, see PhotosCollection::sort()
         order:
-          by: capture_date
+          by: publish_date
           dir: desc
 
     # Edit View
@@ -101,6 +105,7 @@ config:
     index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
     # Default ordering for site collections
     ordering:
+      publish_date: DESC
       capture_date: DESC
     storage:
       # One folder per photo: user/data/photos/{KEY}/photo.yaml + master image + optional RAW
@@ -150,6 +155,13 @@ form:
               validate:
                 type: bool
                 required: true
+
+            publish_date:
+              type: datetime
+              label: PLUGIN_PHOTOGRAPHY.PHOTOS.PUBLISH_DATE
+              help: PLUGIN_PHOTOGRAPHY.PHOTOS.PUBLISH_DATE_HELP
+              validate:
+                type: datetime
 
             title:
               type: text

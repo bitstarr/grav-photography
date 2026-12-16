@@ -7,7 +7,7 @@
 {% set portfolio = grav.get('flex')
     .collection( 'photos' )
     .filterBy( { 'published': true } )
-    .sort( { capture_date: 'DESC' } )
+    .sort( { publish_date: 'DESC', capture_date: 'DESC' } )
 %}
 
 {% set page_count = max( 1, ( portfolio.count / per_page )|round( 0, 'ceil' ) ) %}

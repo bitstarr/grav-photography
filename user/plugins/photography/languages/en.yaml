@@ -31,6 +31,8 @@ PLUGIN_PHOTOGRAPHY:
     TAB_EXIF: EXIF
     EXIF_INFO: 'Read from the master image EXIF data on save. Uploading a new master image overwrites these fields; otherwise only empty fields are filled, so manual corrections are kept.'
     CAPTURE_DATE: Capture date
+    PUBLISH_DATE: Publish date
+    PUBLISH_DATE_HELP: 'Determines the sorting in frontend (then capture date). Set to now on save if empty.'
     CAMERA: Camera
     CAMERA_PLACEHOLDER: 'e.g. Fujifilm X-T5'
     LENS: Lens

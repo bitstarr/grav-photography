@@ -21,5 +21,18 @@ use Grav\Common\Flex\Types\Generic\GenericCollection;
  */
 class PhotosCollection extends GenericCollection
 {
+    /**
+     * Sorting by `publish_date` always uses `capture_date` (same direction) as secondary key.
+     * The admin list API only passes a single sort field, so the tiebreaker is added here.
+     *
+     * {@inheritdoc}
+     */
+    public function sort(array $order)
+    {
+        if (array_key_first($order) === 'publish_date' && !array_key_exists('capture_date', $order)) {
+            $order['capture_date'] = $order['publish_date'];
+        }
 
+        return parent::sort($order);
+    }
 }

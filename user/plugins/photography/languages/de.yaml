@@ -31,6 +31,8 @@ PLUGIN_PHOTOGRAPHY:
     TAB_EXIF: EXIF
     EXIF_INFO: 'Wird beim Speichern aus den EXIF-Daten des Masterbilds gelesen. Ein neu hochgeladenes Masterbild überschreibt diese Felder; andernfalls werden nur leere Felder befüllt, sodass manuelle Korrekturen erhalten bleiben.'
     CAPTURE_DATE: Aufnahmedatum
+    PUBLISH_DATE: Veröffentlichungsdatum
+    PUBLISH_DATE_HELP: 'Bestimmt die Sortierung im Frontend (danach Aufnahmedatum). Wird beim Speichern auf jetzt gesetzt, falls leer.'
     CAMERA: Kamera
     CAMERA_PLACEHOLDER: 'z. B. Fujifilm X-T5'
     LENS: Objektiv

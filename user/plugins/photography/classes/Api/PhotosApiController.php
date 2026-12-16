@@ -36,7 +36,7 @@ class PhotosApiController extends AbstractApiController
         @set_time_limit(0);
 
         $data = [];
-        foreach ($directory->getCollection()->sort(['capture_date' => 'DESC']) as $key => $photo) {
+        foreach ($directory->getCollection()->sort(['publish_date' => 'DESC', 'capture_date' => 'DESC']) as $key => $photo) {
             $data[] = [
                 'key' => (string)$key,
                 'title' => (string)($photo->getProperty('title') ?: $key),

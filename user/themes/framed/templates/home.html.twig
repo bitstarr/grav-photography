@@ -5,7 +5,7 @@
 {% set photos = grav.get('flex')
     .collection( 'photos' )
     .filterBy( { 'published': true } )
-    .sort( { capture_date: 'DESC' } )
+    .sort( { publish_date: 'DESC', capture_date: 'DESC' } )
     .limit( 0, 6 )
 %}
 

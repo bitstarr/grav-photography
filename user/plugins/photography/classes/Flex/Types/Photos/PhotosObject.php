@@ -44,8 +44,24 @@ class PhotosObject extends GenericObject
     {
         $this->applyExif();
         $this->applyDefaultTitle();
+        $this->applyPublishDate();
 
         return parent::save();
+    }
+
+    /**
+     * Set the publish date to now if it is empty; normalize it to `Y-m-d H:i` otherwise,
+     * so string sorting (see PhotosCollection::sort()) stays chronological.
+     */
+    protected function applyPublishDate(): void
+    {
+        $value = $this->getProperty('publish_date');
+        $timestamp = static::isEmptyValue($value) ? time() : strtotime((string)$value);
+        if ($timestamp === false) {
+            return;
+        }
+
+        $this->setProperty('publish_date', date('Y-m-d H:i', $timestamp));
     }
 
     /**
